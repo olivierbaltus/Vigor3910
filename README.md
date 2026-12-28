@@ -4,7 +4,7 @@ View live Syslog events from a DrayTek Vigor 3910, inspect firewall decisions an
 
 The event log and flow analysis refresh independently every **two seconds** while the tab is visible. The collector keeps running when the browser is closed.
 
-[Quick start](#quick-start) · [Flows and alerts](#flows-and-alerts) · [Event log](#event-log) · [Event and IP details](#event-and-ip-details) · [Raspberry Pi setup](#run-on-a-raspberry-pi)
+[Quick start](#quick-start) · [Flows and alerts](#flows-and-alerts) · [Flow and alert details](#flow-and-alert-details) · [Event log](#event-log) · [Event and IP details](#event-and-ip-details) · [Raspberry Pi setup](#run-on-a-raspberry-pi)
 
 ![Seven-day overview showing inbound and outbound traffic, blocked events and reported attacks](docs/screenshots/overview.png)
 
@@ -76,6 +76,16 @@ Use one collector per data directory. Keep the machine and service running to re
 - **Alerts and signals** shows the 100 most recent results for the selected time range. Router alerts include DoS, port scans, brute force protection and IP reputation. Flow search and direction filters leave these results unchanged.
 
 The dashboard marks two local patterns for investigation. A possible scan requires at least 12 distinct blocked destination ports from the same source to the same target over the same protocol within two minutes. It counts explicitly inbound TCP or UDP firewall blocks. Repeated authentication failures require at least eight failed logins from the same address to the same service and category within five minutes. Router detections remain separate from these patterns.
+
+### Flow and alert details
+
+Select **Details** on a flow to see when it was first and last observed and how the firewall handled it. Select an alert title to see who reported it, which endpoints were involved and what triggered the alert.
+
+| Flow details | Alert details |
+| --- | --- |
+| ![Inbound TCP flow to port 443 with two blocked events and their first and last observation times](docs/screenshots/flow-details.png) | ![SYN flood alert reported by the Vigor, showing the source, destination and high rate of SYN packets](docs/screenshots/alert-details.png) |
+
+Both examples use the same simulated source IP, `192.0.2.86`, but the blocked flow and the SYN flood target different destinations.
 
 ### Event log
 
