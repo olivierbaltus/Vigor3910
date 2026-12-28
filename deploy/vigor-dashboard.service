@@ -1,0 +1,16 @@
+[Unit]
+Description=Vigor firewall analyser
+
+[Service]
+Type=exec
+WorkingDirectory=%h/.local/lib/vigor-dashboard
+ExecStart=%h/.local/lib/vigor-node/bin/node %h/.local/lib/vigor-dashboard/server.mjs --port 8766
+StateDirectory=vigor-dashboard
+StateDirectoryMode=0700
+Environment=VIGOR_DATA_DIR=%S/vigor-dashboard
+UMask=0077
+Restart=on-failure
+RestartSec=3s
+
+[Install]
+WantedBy=default.target

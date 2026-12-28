@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101824">
+  <title>Connections and attacks · Vigor 3910</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./analysis.css">
+  <link rel="stylesheet" href="./flags.css">
+  <link rel="stylesheet" href="./ip-details.css">
+  <script src="./ip-details.js" defer></script>
+  <script type="module" src="./dashboard.js"></script>
+  <script type="module" src="./analysis.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#overview">Skip to dashboard</a>
+  <div class="layout">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#overview">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span><strong>Vigor 3910</strong><small>Firewall analyser</small></span>
+      </a>
+      <nav class="navigation" aria-label="Sections">
+        <a class="nav-link is-active" href="#overview" aria-current="location"><span class="icon icon-grid" aria-hidden="true"></span>Overview</a>
+        <a class="nav-link" href="#network-analysis"><span class="icon icon-nodes" aria-hidden="true"></span>Network analysis</a>
+        <a class="nav-link" href="#journal"><span class="icon icon-list" aria-hidden="true"></span>Event log</a>
+      </nav>
+      <div class="sidebar-foot">
+        <button id="setup-button" class="nav-link" type="button"><span class="icon icon-terminal" aria-hidden="true"></span>Syslog reception</button>
+        <div class="sidebar-mode"><span class="icon icon-lock" aria-hidden="true"></span>Local dashboard</div>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>Firewall</span><span class="breadcrumb-divider" aria-hidden="true">/</span><strong>Traffic and security</strong></div>
+        <div id="collector-status" class="collector-status" role="status" data-state="waiting"><span class="status-dot" aria-hidden="true"></span><span id="collector-text">Checking collector</span></div>
+      </header>
+
+      <main id="overview">
+        <section class="page-heading" aria-labelledby="page-title">
+          <div>
+            <h1 id="page-title">Connections and attacks</h1>
+            <p>Traffic between your network and the Internet, firewall alerts and access to the Vigor.</p>
+          </div>
+          <div class="page-actions">
+            <button type="button" class="button secondary" id="demo-button" aria-pressed="false">View demo</button>
+            <button type="button" class="button primary" id="import-button"><span class="icon icon-upload" aria-hidden="true"></span>Import log</button>
+            <input id="log-file" type="file" accept=".log,.txt,.syslog,text/plain" hidden>
+          </div>
+        </section>
+
+        <div id="demo-notice" class="notice demo-notice" hidden><strong>Demo mode</strong><span>The events shown here are simulated.</span></div>
+        <div id="message" class="notice" role="status" hidden></div>
+
+        <section aria-label="Key metrics" class="summary">
+          <div class="section-heading">
+            <h2>Overview</h2>
+            <label class="period-control"><span class="sr-only">Time range</span><span class="icon icon-calendar" aria-hidden="true"></span>
+              <select id="period">
+                <option value="all">All time</option>
+                <option value="7d">Last 7 days</option>
+                <option value="24h">Last 24 hours</option>
+                <option value="30d">Last 30 days</option>
+              </select>
+            </label>
+          </div>
+          <p id="data-coverage" class="data-coverage" hidden></p>
+          <div class="metrics">
+            <article class="metric metric-source"><span class="metric-symbol" aria-hidden="true"><span class="icon icon-inbound"></span></span><h3>Inbound</h3><strong id="metric-inbound" class="metric-value">—</strong><p>Events logged from the Internet</p></article>
+            <article class="metric metric-ok"><span class="metric-symbol" aria-hidden="true"><span class="icon icon-outbound"></span></span><h3>Outbound</h3><strong id="metric-outbound" class="metric-value">—</strong><p>Events logged to the Internet</p></article>
+            <article class="metric metric-warning"><span class="metric-symbol" aria-hidden="true">!</span><h3>Reported attacks</h3><strong id="metric-attacks" class="metric-value">—</strong><p>Threats detected by the Vigor</p></article>
+            <article class="metric metric-filter"><span class="metric-symbol" aria-hidden="true"><span class="icon icon-filter"></span></span><h3>Blocked traffic</h3><strong id="metric-blocked" class="metric-value">—</strong><p>Events blocked by the firewall</p></article>
+          </div>
+        </section>
+
+        <div class="analysis-grid">
+          <section class="panel trend-panel" aria-labelledby="trend-title">
+            <div class="panel-heading"><div><h2 id="trend-title">Internet activity</h2><p>Logged events by direction</p></div><div class="legend" aria-label="Legend"><span><i class="legend-line inbound"></i>Inbound</span><span><i class="legend-line outbound"></i>Outbound</span></div></div>
+            <div class="chart" id="chart">
+              <canvas id="trend-canvas" aria-hidden="true"></canvas>
+              <div id="chart-points" class="chart-points" role="group" aria-label="Details for the displayed intervals"></div>
+              <p id="chart-empty" class="chart-empty" hidden></p>
+              <p id="chart-tooltip" class="chart-tooltip" hidden></p>
+            </div>
+          </section>
+
+          <section class="panel detections-panel" aria-labelledby="detections-title">
+            <div class="panel-heading"><div><h2 id="detections-title">Reported attack types</h2><p>Threats explicitly identified in the logs</p></div></div>
+            <ol id="detections" class="detections"></ol>
+            <div id="detections-empty" class="detections-empty" hidden><span class="icon icon-nodes" aria-hidden="true"></span><p id="detections-empty-text"></p></div>
+          </section>
+        </div>
+
+        <div id="network-analysis" hidden></div>
+
+        <section class="panel journal-panel" id="journal" aria-labelledby="journal-title">
+          <div class="panel-heading"><div><h2 id="journal-title">Event log<span id="event-count" class="count" hidden></span></h2><p>Inspect the addresses, ports and outcome of each event.</p></div></div>
+          <p id="journal-preview" class="data-coverage" role="status" hidden></p>
+          <div class="journal-views" role="group" aria-label="Event type">
+            <button type="button" class="journal-view" data-view="all" aria-pressed="true">All</button>
+            <button type="button" class="journal-view" data-view="traffic" aria-pressed="false">Traffic</button>
+            <button type="button" class="journal-view" data-view="attacks" aria-pressed="false">Attacks</button>
+            <button type="button" class="journal-view" data-view="authentication" aria-pressed="false">Authentication</button>
+          </div>
+          <div class="table-controls">
+            <label class="search"><span class="icon icon-search" aria-hidden="true"></span><span class="sr-only">Search by IP, port, account or service</span><input id="search" type="search" placeholder="IP, port, account or service" autocomplete="off"></label>
+            <label><span class="sr-only">Traffic direction</span>
+              <select id="direction"><option value="all">All directions</option><option value="inbound">Inbound</option><option value="outbound">Outbound</option><option value="internal">Internal</option><option value="unknown">Unknown</option></select>
+            </label>
+            <label><span class="sr-only">Outcome</span>
+              <select id="outcome"><option value="all">All outcomes</option><option value="observed">Observed</option><option value="blocked">Blocked traffic</option><option value="passed">Allowed traffic</option><option value="failure">Authentication failed</option><option value="success">Authentication succeeded</option></select>
+            </label>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <caption class="sr-only">Network event log</caption>
+              <thead><tr><th scope="col">Date and time</th><th scope="col">Direction</th><th scope="col">Source</th><th scope="col">Destination</th><th scope="col">Service</th><th scope="col">Outcome</th><th scope="col"><span class="sr-only">Details</span></th></tr></thead>
+              <tbody id="event-rows"></tbody>
+            </table>
+          </div>
+          <div id="table-empty" class="table-empty" hidden><strong id="empty-title"></strong><p id="empty-description"></p></div>
+          <div class="table-footer" id="table-footer" hidden><span id="page-counter"></span><div><button class="button secondary" type="button" id="previous">Previous</button><button class="button secondary" type="button" id="next">Next</button></div></div>
+        </section>
+        <footer class="ip-attribution"><a href="https://db-ip.com/" target="_blank" rel="noopener noreferrer">IP Geolocation by DB-IP</a></footer>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="event-dialog" aria-labelledby="event-dialog-title">
+    <div class="dialog-header"><h2 id="event-dialog-title">Event details</h2><button class="button secondary dialog-close" type="button">Close</button></div>
+    <dl id="event-details" class="event-details"></dl>
+    <p id="event-service-hint" class="service-hint" hidden>Ports and protocol suggest a service. Verify which application actually used it.</p>
+    <h3>Syslog entry</h3>
+    <pre id="event-raw"></pre>
+  </dialog>
+
+  <dialog id="setup-dialog" aria-labelledby="setup-dialog-title">
+    <div class="dialog-header"><h2 id="setup-dialog-title">Syslog reception</h2><button class="button secondary dialog-close" type="button">Close</button></div>
+    <p id="setup-state"></p>
+    <ol class="setup-steps">
+      <li>On the Vigor, open <strong>System Maintenance → SysLog / Mail Alert Setup</strong>.</li>
+      <li>Select <strong>Syslog Server</strong> and enter the local IP address of this computer and the collector’s UDP port.</li>
+      <li>Enable <strong>Firewall Log</strong> and enable logging on the rules you want to monitor. VPN and web access logs appear under Authentication.</li>
+    </ol>
+    <p>To view an exported log, select <strong>Import log</strong>.</p>
+  </dialog>
+
+  <dialog id="ip-dialog" class="ip-dialog" aria-labelledby="ip-dialog-title">
+    <div class="dialog-header"><h2 id="ip-dialog-title">IP address details</h2><button class="button secondary" id="ip-dialog-close" type="button">Close</button></div>
+    <p id="ip-dialog-address" class="ip-dialog-address"></p>
+    <p id="ip-dialog-message" class="ip-dialog-message" role="status" hidden></p>
+    <div id="ip-dialog-sections"></div>
+  </dialog>
+</body>
+</html>

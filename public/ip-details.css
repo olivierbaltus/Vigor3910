@@ -1,0 +1,46 @@
+.ip-address {
+  display: inline-flex;
+  align-items: center;
+  gap: .38rem;
+  max-width: 100%;
+  padding: .07rem .12rem;
+  border: 0;
+  border-radius: .2rem;
+  background: transparent;
+  color: var(--cyan);
+  font: inherit;
+  text-align: left;
+}
+
+.ip-address:hover, .signal-title:hover { text-decoration: underline; }
+.ip-address-text { min-width: 0; overflow-wrap: anywhere; }
+.ip-country-flag { display: inline-block; flex: 0 0 16px; width: 16px; height: 11px; vertical-align: middle; }
+
+.signal-title {
+  justify-self: start;
+  padding: 0;
+  border: 0;
+  border-radius: .2rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 650;
+  text-align: left;
+}
+
+.ip-dialog .ip-dialog-address {
+  color: var(--cyan);
+  margin-bottom: .95rem;
+  font: 650 1.15rem/1.35 ui-monospace, Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+
+.ip-dialog-section { padding-top: .75rem; border-top: 1px solid var(--border); margin-top: .75rem; }
+.ip-dialog-section h3 { margin-bottom: .35rem; }
+.ip-dialog-section .event-details { margin: .55rem 0 0; }
+.ip-dialog-section .ip-country-value { display: inline-flex; gap: .38rem; align-items: center; }
+.ip-dialog-footnote { margin-top: .9rem; }
+.ip-dialog-section a, .ip-attribution a { color: var(--cyan); text-underline-offset: .15em; }
+.ip-dialog-section a { display: inline-block; margin-top: .65rem; font-size: .88rem; }
+.ip-attribution { margin: 1rem 0 0; color: var(--muted); font-size: .8rem; }
+.ip-attribution a { color: inherit; }

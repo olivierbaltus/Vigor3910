@@ -1,0 +1,28 @@
+#network-analysis { margin-block: 1.25rem; scroll-margin-top: 1rem; }
+.analysis-layout { align-items: start; }
+.analysis-layout .panel { min-width: 0; overflow: hidden; }
+.analysis-filters { display: flex; flex-wrap: wrap; gap: .55rem; margin: .25rem 1.15rem .75rem; }
+.analysis-filters .search { flex: 1 1 13rem; }
+.analysis-filters select { max-width: 100%; }
+.analysis-summary { min-height: 1.25rem; margin: 0 1.15rem .85rem; color: var(--muted); font-size: .875rem; line-height: 1.45; }
+.analysis-flows table { min-width: 42rem; }
+.analysis-flows .table-scroll { max-height: 26rem; overscroll-behavior-inline: contain; }
+.analysis-flows :is(th, td) { padding-inline: .6rem; }
+.analysis-flows th { position: sticky; top: 0; z-index: 1; background: var(--control); white-space: normal; }
+.analysis-flows :is(th, td):last-child { position: sticky; inset-inline-end: 0; border-inline-start: 1px solid var(--faint-border); }
+.analysis-flows th:last-child { z-index: 3; }
+.analysis-flows td:last-child { background: var(--panel); text-align: end; }
+.analysis-flows tr:hover td:last-child { background: #182637; }
+.analysis-flows .event-detail-button { min-height: 2rem; white-space: nowrap; }
+.analysis-endpoint { overflow-wrap: anywhere; font-family: ui-monospace, Consolas, monospace; font-size: .875rem; }
+.analysis-number { font-variant-numeric: tabular-nums; }
+.signal-list { display: grid; padding: 0; margin: 0; list-style: none; }
+.signal-card { display: grid; gap: .38rem; width: 100%; padding: .8rem 1.15rem; text-align: left; border: 0; border-top: 1px solid var(--faint-border); color: var(--text); background: transparent; }
+.signal-card:hover { background: var(--control); }
+.signal-card:focus-visible { outline-offset: -3px; }
+.signal-origin { width: fit-content; padding: .14rem .5rem; border-radius: .35rem; font-size: .8rem; font-weight: 650; }
+.signal-router { color: var(--orange); background: #422b2e; }
+.signal-heuristic { color: var(--purple); background: #302748; }
+.signal-source { font-family: ui-monospace, Consolas, monospace; overflow-wrap: anywhere; font-size: .875rem; }
+.signal-time { color: var(--muted); font-size: .875rem; }
+.analysis-more { margin: .75rem 1.15rem 1rem; }

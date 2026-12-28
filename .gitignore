@@ -1,0 +1,30 @@
+# Local project history and machine-specific settings
+/Chats/
+/.local-backup/
+/deploy/*.service.d/
+*.local.*
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+syslog.json
+config.toml
+
+# Collected traffic, indexes and optional location data
+archive/
+*.jsonl
+*.sqlite*
+*.db
+*.log
+*.syslog
+dbip-*.csv*
+Vigor3910Dashboard/
+
+# Local tools
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+Thumbs.db
