@@ -4,11 +4,11 @@ View live Syslog events from a DrayTek Vigor 3910, inspect firewall decisions an
 
 The event log and flow analysis refresh independently every **two seconds** while the tab is visible. The collector keeps running when the browser is closed.
 
-[Quick start](#quick-start) · [Flows and alerts](#flows-and-alerts) · [Event log](#event-log) · [Raspberry Pi setup](#run-on-a-raspberry-pi)
+[Quick start](#quick-start) · [Flows and alerts](#flows-and-alerts) · [Event log](#event-log) · [Event and IP details](#event-and-ip-details) · [Raspberry Pi setup](#run-on-a-raspberry-pi)
 
 ![Seven-day overview showing inbound and outbound traffic, blocked events and reported attacks](docs/screenshots/overview.png)
 
-*All screenshots show simulated traffic from the built-in demo.*
+*All screenshots use simulated traffic.*
 
 ## Quick start
 
@@ -82,6 +82,16 @@ The dashboard marks two local patterns for investigation. A possible scan requir
 Filter individual events by direction or outcome, or search for an IP address, port, account or service. Select **Details** to inspect the raw Syslog line, including web and VPN access messages.
 
 ![Event log showing a blocked brute force attempt, a successful web login and individual firewall decisions](docs/screenshots/event-log.png)
+
+### Event and IP details
+
+Select **Details** to see which rule blocked an inbound connection to TCP port 22. Select the source IP address in the same window to inspect its estimated location and network registration.
+
+| Event details | Source IP details |
+| --- | --- |
+| ![Firewall rule 6:1 blocking inbound traffic to port 22, with the original Syslog entry](docs/screenshots/event-details.png) | ![Example IP record for 203.0.113.109 showing the estimated country, registered organisation and network range](docs/screenshots/ip-details.png) |
+
+*The built-in demo skips IP lookups. These two screenshots use an imported sample event and simulated geolocation and registry data.*
 
 ## IP address details and privacy
 
