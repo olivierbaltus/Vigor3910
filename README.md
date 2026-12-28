@@ -4,6 +4,12 @@ View live Syslog events from a DrayTek Vigor 3910, inspect firewall decisions an
 
 The event log and flow analysis refresh independently every **two seconds** while the tab is visible. The collector keeps running when the browser is closed.
 
+[Quick start](#quick-start) · [Flows and alerts](#flows-and-alerts) · [Event log](#event-log) · [Raspberry Pi setup](#run-on-a-raspberry-pi)
+
+![Seven-day overview showing inbound and outbound traffic, blocked events and reported attacks](docs/screenshots/overview.png)
+
+*All screenshots show simulated traffic from the built-in demo.*
+
 ## Quick start
 
 Use Node.js 24, or a release that provides [`node:sqlite` and statement iterators](https://nodejs.org/api/sqlite.html#statementiteratenamedparameters-anonymousparameters) by default (22.13+ on the 22.x line or 23.5+ on the 23.x line). The dashboard has no npm dependencies.
@@ -58,13 +64,24 @@ Use one collector per data directory. Keep the machine and service running to re
 
 ## Read the dashboard
 
-- **Overview** summarises the event log window, which holds up to 10,000 recent events. **Event log** shows individual messages, including web and VPN access. Select **Details** to inspect the raw Syslog line.
+**Overview** summarises the event log window, which holds up to 10,000 recent events.
+
+### Flows and alerts
+
+![Flow analysis showing SSH and HTTPS connections alongside brute force, SYN flood and port scan alerts](docs/screenshots/flows-and-alerts.png)
+
 - **Inbound** and **Outbound** follow the direction reported by Vigor rules. The dashboard infers outbound traffic for `Local User` lines with a public destination. Port forwarding without an explicit direction stays unknown. Text-only DNS requests are excluded from flow counts.
 - **Flow analysis** groups observations by source and destination IP addresses and ports, protocol and direction. It searches the recorded history and displays up to 100 flows. Flow details include first and last observations, firewall decisions, filter rules and reported closures. A flow can include several sessions. Session duration and byte counts require logs that provide those measurements.
 - **Likely service** uses the destination port and protocol to suggest a name from the [IANA service registry](https://www.iana.org/assignments/service-names-port-numbers/). Search by service in both the event log and flow analysis. Applications can use ports other than their registered ones.
 - **Alerts and signals** shows the 100 most recent results for the selected time range. Router alerts include DoS, port scans, brute force protection and IP reputation. Flow search and direction filters leave these results unchanged.
 
 The dashboard marks two local patterns for investigation. A possible scan requires at least 12 distinct blocked destination ports from the same source to the same target over the same protocol within two minutes. It counts explicitly inbound TCP or UDP firewall blocks. Repeated authentication failures require at least eight failed logins from the same address to the same service and category within five minutes. Router detections remain separate from these patterns.
+
+### Event log
+
+Filter individual events by direction or outcome, or search for an IP address, port, account or service. Select **Details** to inspect the raw Syslog line, including web and VPN access messages.
+
+![Event log showing a blocked brute force attempt, a successful web login and individual firewall decisions](docs/screenshots/event-log.png)
 
 ## IP address details and privacy
 
